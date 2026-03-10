@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambulance Booking</title>
+
+<style>
+body{
+font-family: Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#d62828;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:500px;
+margin:30px auto;
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input, select, button{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#d62828;
+color:white;
+border:none;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#b71c1c;
+}
+
+.success{
+color:green;
+font-weight:bold;
+text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🚑 Online Ambulance Booking</h1>
+<p>24/7 Emergency Service</p>
+</header>
+
+<div class="container">
+
+<h2>Book Ambulance</h2>
+
+<form id="bookingForm">
+
+<label>Patient Name</label>
+<input type="text" id="name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" required>
+
+<label>Pickup Location</label>
+<input type="text" id="pickup" required>
+
+<label>Hospital Destination</label>
+<input type="text" id="destination" required>
+
+<label>Date</label>
+<input type="date" id="date" required>
+
+<label>Time</label>
+<input type="time" id="time" required>
+
+<label>Ambulance Type</label>
+<select id="type">
+<option>Basic Life Support</option>
+<option>Advanced Life Support</option>
+<option>ICU Ambulance</option>
+</select>
+
+<button type="submit">Book Ambulance</button>
+
+</form>
+
+<p class="success" id="message"></p>
+
+</div>
+
+<script>
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+
+document.getElementById("message").innerHTML=
+"🚑 Ambulance booked successfully for "+name+"!";
+
+this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
